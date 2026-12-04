@@ -81,6 +81,8 @@ jobs:
 
       # GitHub Packages rejects republishing the same version (E409).
       # Append the workflow run id so each sync publishes a unique prerelease.
+      # npm 12 refuses a prerelease unless the tag is explicit; latest is the
+      # install tag consumers resolve, the run id only avoids the version clash.
       - name: Set unique publish version
         run: |
           BASE=$(node -p "require('./package.json').version.split('-')[0]")
@@ -90,7 +92,7 @@ jobs:
           echo "Publishing @att-it-cloud-services/api-client@${VERSION}"
 
       - name: Publish to GitHub Packages
-        run: npm publish --ignore-scripts
+        run: npm publish --ignore-scripts --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

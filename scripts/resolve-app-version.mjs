@@ -1,4 +1,4 @@
-// Version helpers for ignite-api CI releases — keep in sync with mobile/ignite/scripts/resolve-app-version.mjs
+// Version helpers for ignite-api CI releases
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";

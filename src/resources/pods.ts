@@ -312,6 +312,27 @@ export class PodsResource extends ResourceClient {
   }
 
   /**
+   * @generated DELETE /pods/[id]/web-addresses
+   */
+  deleteWebAddresses(id: string, query?: QueryParams, body?: Record<string, unknown>) {
+    return this.del<Record<string, unknown>>(`/pods/${encodeURIComponent(id)}/web-addresses`, query, body);
+  }
+
+  /**
+   * @generated GET /pods/[id]/web-addresses
+   */
+  webAddresses(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/${encodeURIComponent(id)}/web-addresses`, query);
+  }
+
+  /**
+   * @generated POST /pods/[id]/web-addresses
+   */
+  postWebAddresses(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/${encodeURIComponent(id)}/web-addresses`, body);
+  }
+
+  /**
    * @generated GET /pods/access
    */
   access(query?: QueryParams) {

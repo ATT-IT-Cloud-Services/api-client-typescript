@@ -2,6 +2,7 @@
 // Regenerate: bun scripts/generate-api-error-i18n.ts
 
 export const ApiErrorCodes = {
+  adminOrdersHaveNoAccountingDocument: "adminOrdersHaveNoAccountingDocument",
   appearanceManagedByTheme: "appearanceManagedByTheme",
   aCompleteAddressIsRequired: "aCompleteAddressIsRequired",
   aCompleteAddressIsRequired2: "aCompleteAddressIsRequired2",
@@ -701,6 +702,7 @@ export const ApiErrorCodes = {
   eventItemMustBeBetween1AndTotal: "eventItemMustBeBetween1AndTotal",
   eventNotFound: "eventNotFound",
   eventNotFound2: "eventNotFound2",
+  existingProviderDocumentCannotBeReplacedAutomatically: "existingProviderDocumentCannotBeReplacedAutomatically",
   existingReservationsIpSAlreadyReserved: "existingReservationsIpSAlreadyReserved",
   expired: "expired",
   expiryDateMustBeInTheFuture: "expiryDateMustBeInTheFuture",
@@ -1150,6 +1152,7 @@ export const ApiErrorCodes = {
   invoicePaymentBlockedForAccount: "invoicePaymentBlockedForAccount",
   invoiceWasNotPaid: "invoiceWasNotPaid",
   invoiceWasVoidedAndCannotBePaid: "invoiceWasVoidedAndCannotBePaid",
+  invoicingApiNotEnabled: "invoicingApiNotEnabled",
   invoicingProviderOperationUnsupported: "invoicingProviderOperationUnsupported",
   ipAddressRequired: "ipAddressRequired",
   ipCancelAlreadyScheduled: "ipCancelAlreadyScheduled",
@@ -1354,6 +1357,7 @@ export const ApiErrorCodes = {
   newLexwareInvoiceCouldNotBeCreatedSeeActivityLogLexwareLogsThe2: "newLexwareInvoiceCouldNotBeCreatedSeeActivityLogLexwareLogsThe2",
   newPasswordMustBeAtLeast8CharactersLong: "newPasswordMustBeAtLeast8CharactersLong",
   newPasswordMustBeDifferentFromCurrentPassword: "newPasswordMustBeDifferentFromCurrentPassword",
+  newProviderDocumentCouldNotBeCreated: "newProviderDocumentCouldNotBeCreated",
   newReservationCouldNotBeResolved: "newReservationCouldNotBeResolved",
   newReservationCouldNotBeResolved2: "newReservationCouldNotBeResolved2",
   newSizeGbMustBeAPositiveNumber: "newSizeGbMustBeAPositiveNumber",

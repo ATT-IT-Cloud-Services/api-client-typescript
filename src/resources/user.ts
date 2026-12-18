@@ -530,5 +530,12 @@ export class UserResource extends ResourceClient {
   supportPhone(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/user/support-phone`, query);
   }
+
+  /**
+   * @generated POST /user/vat-number/recheck
+   */
+  vatNumberRecheck(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/user/vat-number/recheck`, body);
+  }
   // </generated-openapi>
 }

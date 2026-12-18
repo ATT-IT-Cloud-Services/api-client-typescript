@@ -31,6 +31,20 @@ export type PublicSupportHoursResponse = {
   supportHours: PublicSupportHours;
 };
 
+export type PublicAddressSuggestion = {
+  label: string;
+  street?: string;
+  postcode?: string;
+  city?: string;
+  countryCode?: string;
+};
+
+export type PublicAddressSuggestResponse = {
+  success: true;
+  suggestions: PublicAddressSuggestion[];
+  attribution?: string;
+};
+
 export type HolidayCalendarQuery = {
   country?: string;
   state?: string;
@@ -56,6 +70,13 @@ export class PublicApiResource extends ResourceClient {
    */
   abuse(body?: Record<string, unknown>) {
     return this.post<Record<string, unknown>>(`/public/abuse`, body);
+  }
+
+  /**
+   * @generated GET /public/address-suggest
+   */
+  addressSuggest(query?: QueryParams) {
+    return this.get<PublicAddressSuggestResponse>(`/public/address-suggest`, query);
   }
 
   /**

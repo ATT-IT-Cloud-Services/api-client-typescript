@@ -883,6 +883,7 @@ export const ApiErrorCodes = {
   fileManagementNotAvailable: "fileManagementNotAvailable",
   firewallNotSupportedForThisProvider: "firewallNotSupportedForThisProvider",
   firewallRuleNotFound: "firewallRuleNotFound",
+  firewallRuleLocked: "firewallRuleLocked",
   firstNameAndLastNameAreRequired: "firstNameAndLastNameAreRequired",
   firstNameAndLastNameAreRequiredFields: "firstNameAndLastNameAreRequiredFields",
   firstNameAndLastNameAreRequiredFields2: "firstNameAndLastNameAreRequiredFields2",

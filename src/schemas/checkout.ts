@@ -70,6 +70,20 @@ export interface CalculatePayload {
   lang?: string;
 }
 
+export interface CheckoutAdditionalFee {
+  ruleId: string;
+  name: string;
+  description?: string;
+  interval: "month" | "quarter" | "year";
+  periodKey: string;
+  periodLabel: string;
+  storageGb: number;
+  amountNet: number;
+  amountGross: number;
+  feeKey: string;
+  serviceId?: string | null;
+}
+
 export interface CartCalculateResponse {
   success: boolean;
   items?: Array<{ productId: string; productName: string; total: number; quantity?: number }>;
@@ -77,6 +91,7 @@ export interface CartCalculateResponse {
   tax?: number;
   total?: number;
   firstMonthAmount?: number;
+  additionalFees?: CheckoutAdditionalFee[];
   taxName?: string;
   taxRatePercent?: number;
   isVatFree?: boolean;

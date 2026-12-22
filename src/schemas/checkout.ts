@@ -16,6 +16,29 @@ export interface CheckoutAddress {
   isDefault?: boolean;
 }
 
+export interface CreditCheckProviderInfo {
+  id: string;
+  label: string;
+  name: string;
+  address: string;
+  register: string | null;
+  privacyUrl: string;
+  accountType: string;
+}
+
+export interface CreditCheckClientConfig {
+  active: boolean;
+  requiresConsent: boolean;
+  consentVersion: string;
+  provider: CreditCheckProviderInfo | null;
+  requiresFor: {
+    invoice: boolean;
+    business_fund: boolean;
+    lastschrift: boolean;
+    contract: boolean;
+  };
+}
+
 export interface CheckoutBootstrap {
   success: boolean;
   addresses: CheckoutAddress[];
@@ -44,6 +67,7 @@ export interface CheckoutBootstrap {
     defaultLabel: string | null;
     defaultMandateId: string | null;
   } | null;
+  creditCheck?: CreditCheckClientConfig | null;
 }
 
 export interface CheckoutCartLine {
@@ -130,6 +154,8 @@ export interface CheckoutSubmitPayload {
   };
   newsletterOptIn?: boolean;
   lang?: string;
+  /** Explicit checkbox consent to a credit check when one is required. */
+  creditCheckConsent?: boolean;
 }
 
 export interface CheckoutSubmitResponse {

@@ -11,7 +11,28 @@ export interface ApiKey {
   prefix: string;
   createdAt: string;
   lastUsedAt?: string | null;
+  permissions?: string[];
+  /** API area scopes; null/empty means unrestricted. */
+  scopes?: string[] | null;
+  /** Allowed IP addresses / CIDR ranges; null/empty means any IP. */
+  ipAllowlist?: string[] | null;
   [key: string]: unknown;
+}
+
+export interface ApiKeyInfoCredential {
+  kind: string;
+  id: string | null;
+  name: string | null;
+  keyPrefix?: string | null;
+  permissions: string[];
+  scopes: string[] | null;
+  ipRestricted: boolean;
+  expiresAt: string | null;
+}
+
+export interface ApiKeyInfoResponse {
+  success: boolean;
+  credential: ApiKeyInfoCredential;
 }
 
 export interface SupportPinResponse {

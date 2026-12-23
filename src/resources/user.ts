@@ -2,6 +2,7 @@ import { ResourceClient } from "../resource-client.js";
 import type { QueryParams } from "../types.js";
 import type {
   ApiKey,
+  ApiKeyInfoResponse,
   AuditLogEntry,
   McpCredential,
   SupportPinResponse,
@@ -48,8 +49,27 @@ export class UserResource extends ResourceClient {
    * Create a new API key.
    * @throws {import("../errors.js").ApiError} `unauthenticated`, `invalidRequest`
    */
-  createApiKey(name: string) {
-    return this.post<SuccessResponse & { apiKey: ApiKey; secret: string }>("/api-keys", { name });
+  createApiKey(
+    name: string,
+    options?: {
+      permissions?: string[];
+      scopes?: string[];
+      ipAllowlist?: string[];
+      expiresInDays?: number;
+    }
+  ) {
+    return this.post<SuccessResponse & { apiKey: ApiKey; secret: string }>("/api-keys", {
+      name,
+      ...options,
+    });
+  }
+
+  /**
+   * Capabilities of the presented API key (permissions, scopes, IP restriction).
+   * @throws {import("../errors.js").ApiError} `unauthenticated`
+   */
+  apiKeyInfo() {
+    return this.get<ApiKeyInfoResponse>("/api-key-info");
   }
 
   /**

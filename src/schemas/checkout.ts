@@ -37,6 +37,13 @@ export interface CreditCheckClientConfig {
     lastschrift: boolean;
     contract: boolean;
   };
+  /** Minimum order amount per method; null = no check. */
+  minimumAmounts?: {
+    invoice: number | null;
+    business_fund: number | null;
+    lastschrift: number | null;
+    contract: number | null;
+  };
 }
 
 export interface CheckoutBootstrap {
@@ -68,6 +75,16 @@ export interface CheckoutBootstrap {
     defaultMandateId: string | null;
   } | null;
   creditCheck?: CreditCheckClientConfig | null;
+  sepaMandates?: Array<{
+    id: string;
+    scope: string;
+    maskedIban: string;
+    mandateReference: string;
+    accountHolderName?: string;
+    debtorName?: string;
+    isDefault?: boolean;
+    label?: string | null;
+  }>;
 }
 
 export interface CheckoutCartLine {
@@ -125,6 +142,7 @@ export type CheckoutPaymentMethod =
   | "mollie"
   | "mollie_saved"
   | "sepa"
+  | "lastschrift"
   | "guthaben"
   | "invoice"
   | "businessfund"
@@ -134,6 +152,7 @@ export interface CheckoutSubmitPayload {
   items: Array<Record<string, unknown>>;
   paymentMethod: CheckoutPaymentMethod;
   savedMandateId?: string;
+  sepaMandateId?: string;
   couponCode?: string;
   affiliateCode?: string;
   netPointsRedeemEur?: number;

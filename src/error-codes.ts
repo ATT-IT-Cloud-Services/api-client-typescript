@@ -2268,6 +2268,21 @@ export const ApiErrorCodes = {
   yourAccountHasBeenSuspendedPleaseContactSupport: "yourAccountHasBeenSuspendedPleaseContactSupport",
   yourEmailIsNotAuthorizedForThisOffer: "yourEmailIsNotAuthorizedForThisOffer",
   zoneHandleNotSupported: "zoneHandleNotSupported",
+  adminApiTokenExpiryInvalid: "adminApiTokenExpiryInvalid",
+  adminApiTokenInvalidPermissions: "adminApiTokenInvalidPermissions",
+  adminApiTokenLimitReached: "adminApiTokenLimitReached",
+  adminApiTokenNameRequired: "adminApiTokenNameRequired",
+  adminApiTokenNameTooLong: "adminApiTokenNameTooLong",
+  adminApiTokenNotFound: "adminApiTokenNotFound",
+  adminTokenIpNotAllowed: "adminTokenIpNotAllowed",
+  adminTokenMissingPermission: "adminTokenMissingPermission",
+  adminTokenScopeDenied: "adminTokenScopeDenied",
+  apiKeyIpNotAllowed: "apiKeyIpNotAllowed",
+  apiKeyScopeDenied: "apiKeyScopeDenied",
+  invalidAdminApiTokenIpAllowlist: "invalidAdminApiTokenIpAllowlist",
+  invalidAdminApiTokenScopes: "invalidAdminApiTokenScopes",
+  invalidApiKeyScopes: "invalidApiKeyScopes",
+  invalidIpAllowlist: "invalidIpAllowlist",
 } as const;
 
 export type ApiErrorCode = (typeof ApiErrorCodes)[keyof typeof ApiErrorCodes];

@@ -22,13 +22,15 @@ export class FloatingIpsResource extends ResourceClient {
 
   /**
    * Order a new floating IP.
-   * @throws {import("../errors.js").ApiError} `insufficientBalance`, `invalidRequest`, `unauthenticated`
+   * @throws {import("../errors.js").ApiError} `checkoutConsentsRequired`, `insufficientBalance`, `invalidRequest`, `unauthenticated`
    */
   order(body: {
     locationId: string;
     ipVersion: 4 | 6;
     billingCycle: number;
     paymentMethod: string;
+    /** `terms`, and for private customers `withdrawal`. */
+    consents: string[];
   }) {
     return this.post<SuccessResponse & { floatingIp?: FloatingIp; checkoutUrl?: string }>(
       "/floating-ips/order",

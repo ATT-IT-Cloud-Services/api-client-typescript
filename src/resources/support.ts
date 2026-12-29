@@ -40,7 +40,7 @@ export class SupportResource extends ResourceClient {
    * @throws {import("../errors.js").ApiError} `ticketNotFound`, `unauthenticated`
    */
   reply(ticketId: string, content: string) {
-    return this.post<SuccessResponse>(`/tickets/${ticketId}/messages`, { content });
+    return this.post<SuccessResponse>(`/tickets/${ticketId}`, { content });
   }
 
   /**
@@ -118,6 +118,13 @@ export class SupportResource extends ResourceClient {
    */
   shareCandidates(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/tickets/share-candidates`, query);
+  }
+
+  /**
+   * @generated GET /tickets/[id]/attachments/[attachmentId]
+   */
+  attachments(id: string, attachmentId: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/tickets/${encodeURIComponent(id)}/attachments/${encodeURIComponent(attachmentId)}`, query);
   }
   // </generated-openapi>
 }

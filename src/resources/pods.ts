@@ -1115,4 +1115,104 @@ export class PodsResource extends ResourceClient {
   webhooksRotateSecret(id: string, body?: Record<string, unknown>) {
     return this.post<Record<string, unknown>>(`/pods/webhooks/${encodeURIComponent(id)}/rotate-secret`, body);
   }
+
+  // <generated-openapi>
+  /**
+   * @generated DELETE /pods/projects/[id]/ipam-networks
+   */
+  deleteProjectsIpamNetworks(id: string, query?: QueryParams, body?: Record<string, unknown>) {
+    return this.del<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks`, query, body);
+  }
+
+  /**
+   * @generated GET /pods/projects/[id]/ipam-networks
+   */
+  projectsIpamNetworks(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks`, query);
+  }
+
+  /**
+   * @generated POST /pods/projects/[id]/ipam-networks
+   */
+  postProjectsIpamNetworks(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks`, body);
+  }
+
+  /**
+   * @generated DELETE /pods/projects/[id]/ipam-networks/addresses
+   */
+  deleteProjectsIpamNetworksAddresses(id: string, query?: QueryParams, body?: Record<string, unknown>) {
+    return this.del<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks/addresses`, query, body);
+  }
+
+  /**
+   * @generated GET /pods/projects/[id]/ipam-networks/addresses
+   */
+  projectsIpamNetworksAddresses(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks/addresses`, query);
+  }
+
+  /**
+   * @generated POST /pods/projects/[id]/ipam-networks/addresses
+   */
+  postProjectsIpamNetworksAddresses(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/ipam-networks/addresses`, body);
+  }
+
+  /**
+   * @generated GET /pods/projects/[id]/managed-databases
+   */
+  projectsManagedDatabases(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases`, query);
+  }
+
+  /**
+   * @generated POST /pods/projects/[id]/managed-databases
+   */
+  postProjectsManagedDatabases(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases`, body);
+  }
+
+  /**
+   * @generated DELETE /pods/projects/[id]/managed-databases/[databaseId]
+   */
+  deleteProjectsManagedDatabases(id: string, databaseId: string, query?: QueryParams, body?: Record<string, unknown>) {
+    return this.del<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/${encodeURIComponent(databaseId)}`, query, body);
+  }
+
+  /**
+   * @generated GET /pods/projects/[id]/managed-databases/[databaseId]
+   */
+  getProjectsManagedDatabases(id: string, databaseId: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/${encodeURIComponent(databaseId)}`, query);
+  }
+
+  /**
+   * @generated PATCH /pods/projects/[id]/managed-databases/[databaseId]
+   */
+  updateProjectsManagedDatabases(id: string, databaseId: string, body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/${encodeURIComponent(databaseId)}`, body);
+  }
+
+  /**
+   * @generated POST /pods/projects/[id]/managed-databases/[databaseId]/bind
+   */
+  projectsManagedDatabasesBind(id: string, databaseId: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/${encodeURIComponent(databaseId)}/bind`, body);
+  }
+
+  /**
+   * @generated POST /pods/projects/[id]/managed-databases/[databaseId]/browse
+   */
+  projectsManagedDatabasesBrowse(id: string, databaseId: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/${encodeURIComponent(databaseId)}/browse`, body);
+  }
+
+  /**
+   * @generated GET /pods/projects/[id]/managed-databases/catalogue
+   */
+  projectsManagedDatabasesCatalogue(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/managed-databases/catalogue`, query);
+  }
+  // </generated-openapi>
 }

@@ -550,5 +550,26 @@ export class UserResource extends ResourceClient {
   supportPhone(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/user/support-phone`, query);
   }
+
+  /**
+   * @generated GET /user/invoice-recipient
+   */
+  invoiceRecipient(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/invoice-recipient`, query);
+  }
+
+  /**
+   * @generated PATCH /user/invoice-recipient
+   */
+  updateInvoiceRecipient(body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/user/invoice-recipient`, body);
+  }
+
+  /**
+   * @generated POST /user/vat-number/recheck
+   */
+  vatNumberRecheck(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/user/vat-number/recheck`, body);
+  }
   // </generated-openapi>
 }

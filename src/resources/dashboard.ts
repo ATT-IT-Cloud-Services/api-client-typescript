@@ -2,6 +2,7 @@ import { ResourceClient } from "../resource-client.js";
 import type { QueryParams } from "../types.js";
 import type { ServiceListResponse } from "../schemas/service.js";
 import type { SuccessResponse } from "../schemas/common.js";
+import type { MaintenanceNotification } from "../schemas/ticket.js";
 
 export class DashboardResource extends ResourceClient {
   /**
@@ -32,11 +33,11 @@ export class DashboardResource extends ResourceClient {
   }
 
   /**
-   * List maintenance notifications.
+   * List planned work and incidents at the customer's services, in the customer's language.
    * @throws {import("../errors.js").ApiError} `unauthenticated`
    */
   maintenanceNotifications() {
-    return this.get<SuccessResponse & { notifications?: Record<string, unknown>[] }>(
+    return this.get<SuccessResponse & { notifications?: MaintenanceNotification[] }>(
       "/services/maintenance-notifications",
     );
   }

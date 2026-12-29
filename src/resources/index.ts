@@ -25,6 +25,7 @@ export { CouponsResource } from "./coupons.js";
 export { DocumentsResource } from "./documents.js";
 export { EventsResource } from "./events.js";
 export { ExtResource } from "./ext.js";
+export { GameNodesResource } from "./game-nodes.js";
 export { HealthResource } from "./health.js";
 export { IntegrationsResource } from "./integrations.js";
 export { McpResource } from "./mcp.js";
@@ -38,14 +39,6 @@ export { PlusResource } from "./plus.js";
 export { PodsResource } from "./pods.js";
 export { PreordersResource } from "./preorders.js";
 export { PublicApiResource } from "./public-api.js";
-export type {
-  PublicHoliday,
-  PublicSupportHours,
-  PublicSupportHoursResponse,
-  HolidayCalendarQuery,
-  HolidayLocationOption,
-  HolidayCalendarResponse,
-} from "./public-api.js";
 export { PublicSettingsResource } from "./public-settings.js";
 export { SepaResource } from "./sepa.js";
 export { StorageResource } from "./storage.js";
@@ -53,4 +46,8 @@ export { TeamResource } from "./team.js";
 export { ThemeAssetsResource } from "./theme-assets.js";
 export { TrafficResource } from "./traffic.js";
 export { WebhooksResource } from "./webhooks.js";
+export { WebsitesResource } from "./websites.js";
+export { WellKnownResource } from "./well-known.js";
+export { WireguardResource } from "./wireguard.js";
 export type { InvoiceListFilters } from "./billing.js";
+export type { PublicHoliday, PublicSupportHours, PublicSupportHoursResponse, PublicAddressSuggestion, PublicAddressSuggestResponse, HolidayCalendarQuery, HolidayLocationOption, HolidayCalendarResponse } from "./public-api.js";

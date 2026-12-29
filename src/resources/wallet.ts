@@ -78,6 +78,41 @@ export class WalletResource extends ResourceClient {
 
   // <generated-openapi>
   /**
+   * @generated GET /balance/spending
+   */
+  spending(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/balance/spending`, query);
+  }
+
+  /**
+   * @generated GET /balance/statement
+   */
+  statement(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/balance/statement`, query);
+  }
+
+  /**
+   * @generated GET /balance/topup-options
+   */
+  topupOptions(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/balance/topup-options`, query);
+  }
+
+  /**
+   * @generated GET /balance/transactions
+   */
+  transactions(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/balance/transactions`, query);
+  }
+
+  /**
+   * @generated GET /balance/transactions/[id]/document
+   */
+  transactionsDocument(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/balance/transactions/${encodeURIComponent(id)}/document`, query);
+  }
+
+  /**
    * @generated GET /wallet/bank-reference
    */
   bankReference(query?: QueryParams) {

@@ -44,7 +44,7 @@ export class CheckoutResource extends ResourceClient {
 
   /**
    * Submit checkout and create order/subscription.
-   * @throws {import("../errors.js").ApiError} `checkoutFailed`, `insufficientBalance`, `clientPlatformNotAllowed`, `familyBudgetExhausted`
+   * @throws {import("../errors.js").ApiError} `checkoutConsentsRequired`, `checkoutFailed`, `insufficientBalance`, `clientPlatformNotAllowed`, `familyBudgetExhausted`
    */
   submit(payload: CheckoutSubmitPayload) {
     return this.post<CheckoutSubmitResponse>("/checkout", payload);

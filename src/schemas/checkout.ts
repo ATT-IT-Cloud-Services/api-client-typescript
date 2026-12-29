@@ -175,6 +175,11 @@ export interface CheckoutSubmitPayload {
   lang?: string;
   /** Explicit checkbox consent to a credit check when one is required. */
   creditCheckConsent?: boolean;
+  /**
+   * Boxes the customer ticked: `terms` and one withdrawal notice. The order is
+   * refused with `checkoutConsentsRequired` without them; the wording is stored as evidence.
+   */
+  consents: Array<"terms" | "withdrawal" | "withdrawalPreorder" | "withdrawalMixed">;
 }
 
 export interface CheckoutSubmitResponse {

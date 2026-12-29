@@ -135,6 +135,134 @@ export class BillingResource extends ResourceClient {
   }
 
   /**
+   * Credit notes of the customer.
+   * @generated GET /account/credit-notes
+   */
+  creditNotes(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/credit-notes`, query);
+  }
+
+  /**
+   * Season badges from orders and top-ups.
+   * @generated GET /account/season-badges
+   */
+  seasonBadges(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/season-badges`, query);
+  }
+
+  /**
+   * Free tests of the customer.
+   * @generated GET /account/trials
+   */
+  trials(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/trials`, query);
+  }
+
+  /**
+   * Request a free test. Starts at once or waits for approval, see `trial.status`.
+   * @generated POST /account/trials
+   */
+  requestTrial(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/trials`, body);
+  }
+
+  /**
+   * One free test.
+   * @generated GET /account/trials/[id]
+   */
+  trial(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/trials/${encodeURIComponent(id)}`, query);
+  }
+
+  /**
+   * Withdraw the request, or end the test and delete its service.
+   * @generated DELETE /account/trials/[id]
+   */
+  cancelTrial(id: string, query?: QueryParams) {
+    return this.del<Record<string, unknown>>(`/account/trials/${encodeURIComponent(id)}`, query);
+  }
+
+  /**
+   * Extend a running test by its runtime.
+   * @generated POST /account/trials/[id]/extend
+   */
+  extendTrial(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/trials/${encodeURIComponent(id)}/extend`, body);
+  }
+
+  /**
+   * Take the service over. Returns the invoice to pay.
+   * @generated POST /account/trials/[id]/keep
+   */
+  keepTrial(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/trials/${encodeURIComponent(id)}/keep`, body);
+  }
+
+  /**
+   * Reseller program, own application and tier.
+   * @generated GET /account/reseller
+   */
+  reseller(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/reseller`, query);
+  }
+
+  /**
+   * Apply for the reseller program.
+   * @generated POST /account/reseller
+   */
+  applyAsReseller(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/reseller`, body);
+  }
+
+  /**
+   * End customers of the reseller and the resources to assign.
+   * @generated GET /account/reseller/customers
+   */
+  resellerCustomers(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/reseller/customers`, query);
+  }
+
+  /**
+   * Add an end customer.
+   * @generated POST /account/reseller/customers
+   */
+  createResellerCustomer(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/reseller/customers`, body);
+  }
+
+  /**
+   * Change an end customer.
+   * @generated PATCH /account/reseller/customers/[id]
+   */
+  updateResellerCustomer(id: string, body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/account/reseller/customers/${encodeURIComponent(id)}`, body);
+  }
+
+  /**
+   * Delete an end customer. Services and domains keep running.
+   * @generated DELETE /account/reseller/customers/[id]
+   */
+  removeResellerCustomer(id: string, query?: QueryParams) {
+    return this.del<Record<string, unknown>>(`/account/reseller/customers/${encodeURIComponent(id)}`, query);
+  }
+
+  /**
+   * Assign a service or domain to an end customer; `customerId: null` removes it.
+   * @generated PUT /account/reseller/assignments
+   */
+  assignResellerResource(body?: Record<string, unknown>) {
+    return this.put<Record<string, unknown>>(`/account/reseller/assignments`, body);
+  }
+
+  /**
+   * Confirmations given with orders and legal texts, in the wording shown.
+   * @generated GET /account/consents
+   */
+  consents(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/consents`, query);
+  }
+
+  /**
    * @generated GET /account/legal-consent
    */
   legalConsent(query?: QueryParams) {
@@ -237,6 +365,13 @@ export class BillingResource extends ResourceClient {
    */
   list(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/netpoints`, query);
+  }
+
+  /**
+   * @generated GET /invoices/[id]/e-invoice
+   */
+  eInvoice(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/invoices/${encodeURIComponent(id)}/e-invoice`, query);
   }
   // </generated-openapi>
 }

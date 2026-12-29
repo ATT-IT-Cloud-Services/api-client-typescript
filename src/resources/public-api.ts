@@ -283,4 +283,79 @@ export class PublicApiResource extends ResourceClient {
   tenant(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/public/tenant`, query);
   }
+
+  /**
+   * @generated GET /public/looking-glass
+   */
+  lookingGlass(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/looking-glass`, query);
+  }
+
+  /**
+   * @generated POST /public/looking-glass
+   */
+  postLookingGlass(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/public/looking-glass`, body);
+  }
+
+  /**
+   * @generated GET /public/knowledge-base
+   */
+  knowledgeBase(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/knowledge-base`, query);
+  }
+
+  /**
+   * Start of the next announced round of the offer exchange.
+   * @generated GET /public/offer-rounds
+   */
+  offerRounds(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/offer-rounds`, query);
+  }
+
+  /**
+   * Tiers and state of the reseller program.
+   * @generated GET /public/reseller-program
+   */
+  resellerProgram(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/reseller-program`, query);
+  }
+
+  /**
+   * Products that can be tested free of charge.
+   * @generated GET /public/trial-products
+   */
+  trialProducts(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/trial-products`, query);
+  }
+
+  /**
+   * @generated GET /public/platform-stats
+   */
+  platformStats(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/platform-stats`, query);
+  }
+
+  /**
+   * @generated GET /public/status
+   */
+  status(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/status`, query);
+  }
+
+  // <generated-openapi>
+  /**
+   * @generated GET /public/cancellation
+   */
+  getCancellation(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/public/cancellation`, query);
+  }
+
+  /**
+   * @generated POST /public/invoice-recipient/confirm
+   */
+  invoiceRecipientConfirm(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/public/invoice-recipient/confirm`, body);
+  }
+  // </generated-openapi>
 }

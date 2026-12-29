@@ -1155,5 +1155,53 @@ export class ServicesResource extends ResourceClient {
   maintenanceNotifications(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/services/maintenance-notifications`, query);
   }
+
+  /**
+   * Endpoint, limits, traffic of the last 24 hours and devices of a WireGuard VPN.
+   * @generated GET /services/[id]/wireguard
+   */
+  wireguard(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard`, query);
+  }
+
+  /**
+   * Change the port or the DNS servers; devices need the new configuration afterwards.
+   * @generated PATCH /services/[id]/wireguard
+   */
+  updateWireguard(id: string, body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard`, body);
+  }
+
+  /**
+   * Add a device to a WireGuard VPN.
+   * @generated POST /services/[id]/wireguard/devices
+   */
+  addWireguardDevice(id: string, body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard/devices`, body);
+  }
+
+  /**
+   * Change name, routing or networks of a device.
+   * @generated PATCH /services/[id]/wireguard/devices/[deviceId]
+   */
+  updateWireguardDevice(id: string, deviceId: string, body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard/devices/${encodeURIComponent(deviceId)}`, body);
+  }
+
+  /**
+   * Remove a device; its configuration stops working.
+   * @generated DELETE /services/[id]/wireguard/devices/[deviceId]
+   */
+  deleteWireguardDevice(id: string, deviceId: string, query?: QueryParams) {
+    return this.del<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard/devices/${encodeURIComponent(deviceId)}`, query);
+  }
+
+  /**
+   * Configuration file and QR code of a device, with its private key.
+   * @generated GET /services/[id]/wireguard/devices/[deviceId]/config
+   */
+  wireguardDeviceConfig(id: string, deviceId: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/wireguard/devices/${encodeURIComponent(deviceId)}/config`, query);
+  }
   // </generated-openapi>
 }

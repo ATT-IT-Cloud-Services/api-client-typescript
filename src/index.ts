@@ -28,6 +28,7 @@ import {
   DocumentsResource,
   EventsResource,
   ExtResource,
+  GameNodesResource,
   HealthResource,
   IntegrationsResource,
   McpResource,
@@ -48,6 +49,9 @@ import {
   ThemeAssetsResource,
   TrafficResource,
   WebhooksResource,
+  WebsitesResource,
+  WellKnownResource,
+  WireguardResource,
 } from "./resources/index.js";
 
 /**
@@ -92,6 +96,7 @@ export class IgniteClient extends BaseClient {
   public readonly documents: DocumentsResource;
   public readonly events: EventsResource;
   public readonly ext: ExtResource;
+  public readonly gameNodes: GameNodesResource;
   public readonly health: HealthResource;
   public readonly integrations: IntegrationsResource;
   public readonly mcp: McpResource;
@@ -112,6 +117,9 @@ export class IgniteClient extends BaseClient {
   public readonly themeAssets: ThemeAssetsResource;
   public readonly traffic: TrafficResource;
   public readonly webhooks: WebhooksResource;
+  public readonly websites: WebsitesResource;
+  public readonly wellKnown: WellKnownResource;
+  public readonly wireguard: WireguardResource;
 
   constructor(config: IgniteClientConfig) {
     super(config);
@@ -142,6 +150,7 @@ export class IgniteClient extends BaseClient {
     this.documents = new DocumentsResource(this);
     this.events = new EventsResource(this);
     this.ext = new ExtResource(this);
+    this.gameNodes = new GameNodesResource(this);
     this.health = new HealthResource(this);
     this.integrations = new IntegrationsResource(this);
     this.mcp = new McpResource(this);
@@ -162,6 +171,9 @@ export class IgniteClient extends BaseClient {
     this.themeAssets = new ThemeAssetsResource(this);
     this.traffic = new TrafficResource(this);
     this.webhooks = new WebhooksResource(this);
+    this.websites = new WebsitesResource(this);
+    this.wellKnown = new WellKnownResource(this);
+    this.wireguard = new WireguardResource(this);
   }
 }
 

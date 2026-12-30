@@ -2882,6 +2882,14 @@ export const ApiErrorCodes = {
   websiteStorageSecretInvalid: "websiteStorageSecretInvalid",
   websiteTemplateMissing: "websiteTemplateMissing",
   checkoutConsentsRequired: "checkoutConsentsRequired",
+  adjustmentReasonTooShort: "adjustmentReasonTooShort",
+  balanceWouldBeNegative: "balanceWouldBeNegative",
+  dataSwitchDownloadInvalid: "dataSwitchDownloadInvalid",
+  invoiceDiscountInvalid: "invoiceDiscountInvalid",
+  invoiceDiscountOnlyOpen: "invoiceDiscountOnlyOpen",
+  setupIdentityIncomplete: "setupIdentityIncomplete",
+  setupStepUnknown: "setupStepUnknown",
+  setupStepNotReviewable: "setupStepNotReviewable",
 } as const;
 
 export type ApiErrorCode = (typeof ApiErrorCodes)[keyof typeof ApiErrorCodes];

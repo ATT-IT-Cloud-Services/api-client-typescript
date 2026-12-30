@@ -373,5 +373,26 @@ export class BillingResource extends ResourceClient {
   eInvoice(id: string, query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/invoices/${encodeURIComponent(id)}/e-invoice`, query);
   }
+
+  /**
+   * @generated PATCH /account/reseller
+   */
+  updateReseller(body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/account/reseller`, body);
+  }
+
+  /**
+   * @generated GET /account/reseller/prices
+   */
+  resellerPrices(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/reseller/prices`, query);
+  }
+
+  /**
+   * @generated GET /account/reseller/revenue
+   */
+  resellerRevenue(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/reseller/revenue`, query);
+  }
   // </generated-openapi>
 }
